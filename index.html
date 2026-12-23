@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重返未來：1999 — 咖啡廳 16 型人格測驗</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            walnut: '#1c1612',
+            forest: '#16231e',
+            forestLight: '#21332c',
+            parchment: '#f5efe2',
+            parchmentDark: '#e6dcc5',
+            brass: '#F28500',
+            brassLight: '#ff9f2e',
+            brassDark: '#c96d00',
+            ink: '#2b211a',
+            inkMuted: '#5a4a3f',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 背景與自訂封面底圖質感 */
+    body {
+      background-color: #16110e;
+      background-image:
+        linear-gradient(rgba(18, 12, 8, 0.45), rgba(18, 12, 8, 0.55)),
+        url('封面.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #f5efe2;
+      min-height: 100vh;
+    }
+
+    .parchment-card {
+      background-color: rgba(245, 239, 226, 0.92);
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(230, 220, 197, 0.25) 100%);
+      color: #2b211a;
+      border: 2px solid #F28500;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 4px rgba(242, 133, 0, 0.25),
+        inset 0 0 24px rgba(201, 109, 0, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .dark-salon-card {
+      background-color: rgba(28, 22, 18, 0.85);
+      border: 1.5px solid #F28500;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 3px rgba(242, 133, 0, 0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .brass-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #c96d00 50%, transparent 100%);
+    }
+
+    .btn-brass {
+      background: linear-gradient(135deg, #F28500 0%, #c96d00 100%);
+      color: #1c1612;
+      border: 1px solid #f5efe2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-brass:hover {
+      background: linear-gradient(135deg, #ff9f2e 0%, #e07b00 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(242, 133, 0, 0.35);
+    }
+
+    .btn-outline-brass {
+      background: transparent;
+      color: #f5efe2;
+      border: 1.5px solid #F28500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-brass:hover {
+      background: rgba(242, 133, 0, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .option-card {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid #F28500;
+      color: #2b211a;
+      transition: all 0.2s ease;
+    }
+
+    .option-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #c96d00;
+      box-shadow: 0 8px 20px rgba(43, 33, 26, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .option-card.selected {
+      background: #21332c;
+      color: #f5efe2;
+      border-color: #F28500;
+      box-shadow: 0 8px 20px rgba(22, 35, 30, 0.3);
+    }
+
+    /* 淡入動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 角落裝飾菱形 */
+    .corner-ornament {
+      position: relative;
+    }
+    .corner-ornament::before,
+    .corner-ornament::after {
+      content: '✦';
+      position: absolute;
+      color: #c96d00;
+      font-size: 0.75rem;
+      line-height: 1;
+      opacity: 0.85;
+    }
+    .corner-ornament::before {
+      top: 10px;
+      left: 12px;
+    }
+    .corner-ornament::after {
+      top: 10px;
+      right: 12px;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1c1612;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c96d00;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brass/30 selection:text-parchment">
+  <!-- 頂部簡潔導覽列 -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-center">
+    <button
+      onclick="navigateTo('home')"
+      class="flex items-center gap-2 text-brassLight hover:text-parchment transition-colors text-sm font-serif tracking-wider"
+      aria-label="返回首頁"
+    >
+      <span class="text-lg">❖</span>
+      <span>重返未來：1999 咖啡廳沙龍</span>
+    </button>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="w-full max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- ==================== 1. 首頁 (歡迎畫面) ==================== -->
+    <section id="view-home" class="animate-fade-up">
+      <div class="parchment-card corner-ornament rounded-2xl px-6 py-10 sm:px-12 sm:py-14 text-center">
+        <p class="font-display text-xs sm:text-sm tracking-[0.28em] text-brassDark uppercase mb-3">
+          Reverse: 1999 · Salon Divination
+        </p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-black text-ink leading-snug tracking-wide">
+          重返未來：1999<br />
+          <span class="text-2xl sm:text-3xl text-forestLight">咖啡廳 16 型人格測驗</span>
+        </h1>
+
+        <div class="brass-divider my-6 max-w-xs mx-auto"></div>
+
+        <!-- 復古沙龍徽章 SVG -->
+        <div class="flex justify-center my-5">
+          <svg class="w-20 h-20 text-brassDark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="50" cy="50" r="44" stroke-dasharray="4 3" opacity="0.6" />
+            <circle cx="50" cy="50" r="36" />
+            <path d="M32 52 C32 68, 68 68, 68 52 L68 42 L32 42 Z" fill="rgba(200,169,106,0.2)" />
+            <path d="M68 45 C76 45, 76 55, 68 55" />
+            <path d="M26 70 L74 70" stroke-linecap="round" />
+            <path d="M44 34 Q42 26 46 22" stroke-linecap="round" opacity="0.8" />
+            <path d="M54 34 Q52 24 56 20" stroke-linecap="round" opacity="0.8" />
+            <circle cx="50" cy="82" r="2.5" fill="currentColor" />
+          </svg>
+        </div>
+
+        <p class="font-serif text-base sm:text-lg text-inkMuted max-w-md mx-auto leading-relaxed mb-8">
+          10 道咖啡廳情境題，測出你在這間咖啡廳裡最像哪一位《重返未來：1999》的女性角色。
+        </p>
+
+        <!-- 暱稱輸入框 -->
+        <div class="max-w-xs mx-auto mb-7 text-left">
+          <label for="player-nickname" class="block text-xs font-serif font-bold tracking-wider text-inkMuted mb-1.5">
+            你的稱呼（選填，留空為「維爾汀」）
+          </label>
+          <input
+            type="text"
+            id="player-nickname"
+            maxlength="16"
+            placeholder="例如：蘇芙比、林小姐、阿哲..."
+            class="w-full px-4 py-3 rounded-xl bg-white/80 border border-brass text-ink placeholder-inkMuted/50 focus:outline-none focus:ring-2 focus:ring-brassDark text-base"
+          />
+        </div>
+
+        <!-- 入口按鈕 -->
+        <div class="flex items-center justify-center max-w-xs mx-auto">
+          <button
+            onclick="startQuiz()"
+            class="btn-brass w-full px-8 py-3.5 rounded-xl font-serif font-bold text-lg tracking-wider cursor-pointer"
+          >
+            開始測驗
+          </button>
+        </div>
+
+        <p class="text-xs text-inkMuted/75 mt-6">
+          ✦ 測出屬於你的 1999 咖啡廳代表角色 ✦
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 測驗流程 (單題＋進度條) ==================== -->
+    <section id="view-quiz" class="hidden">
+      <div class="parchment-card corner-ornament rounded-2xl px-5 py-7 sm:px-10 sm:py-10">
+        <!-- 進度資訊 -->
+        <div class="flex items-center justify-between text-xs sm:text-sm font-serif text-inkMuted mb-2">
+          <span id="quiz-progress-text">第 1 / 10 題</span>
+          <span id="quiz-dimension-tag" class="px-2.5 py-0.5 rounded-full bg-brass/20 text-brassDark font-bold tracking-widest">
+            E / I 維度
+          </span>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="w-full h-2.5 bg-parchmentDark rounded-full overflow-hidden border border-brass/50 mb-7">
+          <div
+            id="quiz-progress-bar"
+            class="h-full bg-gradient-to-r from-forestLight via-brassDark to-brass transition-all duration-300"
+            style="width: 10%;"
+          ></div>
+        </div>
+
+        <!-- 題目區塊 -->
+        <div id="question-container" class="animate-fade-up">
+          <h2
+            id="question-text"
+            class="font-serif text-xl sm:text-2xl font-bold text-ink leading-relaxed mb-7 min-h-[3.5rem]"
+          >
+            題目載入中...
+          </h2>
+
+          <div id="options-container" class="space-y-4">
+            <!-- 選項按鈕由 JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 底部導覽 -->
+        <div class="flex items-center justify-between mt-8 pt-5 border-t border-brass/35">
+          <button
+            id="btn-prev"
+            onclick="prevQuestion()"
+            class="px-4 py-2 rounded-lg text-sm font-serif font-bold text-inkMuted hover:bg-ink/5 transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+          >
+            ← 上一題
+          </button>
+          <span class="text-xs text-inkMuted/70 font-serif">
+            請憑第一直覺選擇
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 個人結果頁 (全螢幕三層式結算畫面：#1C1C1C 底 → 角色立繪 → 介紹詞) ==================== -->
+    <section id="view-result" class="hidden fixed inset-0 z-50 bg-[#1C1C1C] overflow-hidden">
+      <!-- 圖層 2（中間層）：全幅角色立繪 -->
+      <div id="res-portrait-slot" class="absolute inset-0 z-10 flex items-end justify-center pointer-events-none"></div>
+
+      <!-- 底部漸層暗角遮罩，確保最高圖層的介紹文字清晰好讀 -->
+      <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#1C1C1C] via-[#1C1C1C]/75 to-[#1C1C1C]/20 pointer-events-none"></div>
+
+      <!-- 圖層 3（最高圖層）：角色介紹詞與操作按鈕 -->
+      <div class="relative z-30 h-full w-full overflow-y-auto flex flex-col justify-end items-center px-5 pt-16 pb-8 sm:pb-12">
+        <div class="w-full max-w-2xl text-center animate-fade-up">
+          <p class="text-xs sm:text-sm font-serif tracking-widest text-[#E9DCCD]/85 mb-2 drop-shadow">
+            給 <span id="res-nickname" class="font-bold text-[#F28500] underline decoration-[#F28500]">維爾汀</span> 的咖啡廳占卜結果
+          </p>
+
+          <div class="inline-block mb-2 px-5 py-1 rounded-full bg-[#F28500]/90 text-[#1C1C1C] font-display font-bold text-lg sm:text-xl tracking-[0.22em] border border-[#E9DCCD] shadow-lg">
+            <span id="res-mbti">INTJ</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-5xl font-black text-[#E9DCCD] drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
+            <span id="res-char-name">貝麗爾</span>
+          </h2>
+          <p id="res-char-en" class="font-display text-xs sm:text-sm tracking-[0.24em] text-[#F28500] mt-1 uppercase drop-shadow">
+            Beryl Bouanich
+          </p>
+          <p id="res-char-title" class="text-xs sm:text-sm text-[#E9DCCD]/85 mt-1.5 font-serif drop-shadow">
+            — 布翁尼工房女主人 · 宿命論先知 —
+          </p>
+
+          <div class="brass-divider my-4 max-w-xs mx-auto opacity-70"></div>
+
+          <!-- 一句話咖啡廳人設 -->
+          <div class="bg-[#1C1C1C]/65 backdrop-blur-md border-l-4 border-[#F28500] rounded-r-xl px-5 py-3.5 mb-3 text-left shadow-xl">
+            <p class="text-xs font-bold tracking-wider text-[#F28500] mb-1 font-serif">
+              ☕ 咖啡廳人設速寫
+            </p>
+            <p id="res-persona" class="font-serif text-sm sm:text-base text-[#E9DCCD] leading-relaxed font-medium">
+              ...
+            </p>
+          </div>
+
+          <!-- 故事解析 -->
+          <div class="bg-[#1C1C1C]/65 backdrop-blur-md border border-[#E9DCCD]/30 rounded-xl px-5 py-3.5 mb-6 text-left shadow-xl">
+            <p class="text-xs font-bold tracking-wider text-[#F28500] mb-1.5 font-serif">
+              📖 為什麼她是這個類型？
+            </p>
+            <p id="res-story" class="text-xs sm:text-sm text-[#E9DCCD]/90 leading-relaxed">
+              ...
+            </p>
+          </div>
+
+          <!-- 按鈕列 -->
+          <div class="flex items-center justify-center">
+            <button
+              onclick="navigateTo('home')"
+              class="btn-brass w-full sm:w-auto px-8 py-3.5 rounded-xl font-serif font-bold text-base cursor-pointer shadow-2xl"
+            >
+              返回首頁（再測一次）
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+     * 3. 60 題咖啡廳情境題庫（E/I、S/N、T/F、J/P 各 15 題）與狀態
+     * ===================================================================== */
+    const QUESTION_POOL = {
+      EI: [
+        { dimLabel: 'E / I 維度', text: '推開這間咖啡廳的木門，你最先會選哪個位置坐下？', options: [{ label: '靠近吧台或中央長桌，能聽見大家聊天、順便認識新朋友', value: 'E' }, { label: '靠牆角的雙人座或窗邊，能安靜觀察全場又不被打擾', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '聚會進行到一半，桌上突然冷場了 10 秒鐘，你的第一反應是？', options: [{ label: '自然丟出一個新話題或笑話，把氣氛重新帶熱', value: 'E' }, { label: '趁這個空檔喝口咖啡、享受安靜，等別人先開口', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '這場咖啡廳聚會結束後，你的「社交電量」通常是？', options: [{ label: '越聊越亢奮，感覺又被充飽電了，還想續攤！', value: 'E' }, { label: '今天很開心，但回家路上非常需要戴耳機靜一靜', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '如果在吧台遇到一位常客跟你點了完全一樣的特調，你會？', options: [{ label: '笑著跟對方搭話：「哇你也喜歡這杯！」', value: 'E' }, { label: '在心裡覺得滿巧的，禮貌微笑點頭後繼續滑手機', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '咖啡廳舉辦「陌生人隨機分組桌遊夜」，你的想法是？', options: [{ label: '感覺超有趣！馬上報名去認識新朋友', value: 'E' }, { label: '還是算了，我比較想跟熟朋友窩在角落', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '排隊結帳時發現店員忙到有點手忙腳亂，你會？', options: [{ label: '順口跟店員聊兩句幫忙緩解緊張氣氛', value: 'E' }, { label: '安靜站著等，輪到自己時俐落點完餐不添亂', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '突然多出一個沒有安排的下午，你更想怎麼度過？', options: [{ label: '傳訊息約朋友出來喝下午茶聊近況', value: 'E' }, { label: '自己帶本書去安靜的咖啡廳發呆一整天', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '跟一群人聊天時，你通常扮演什麼角色？', options: [{ label: '帶動節奏、邊講邊比手畫腳的發言主力', value: 'E' }, { label: '安靜點頭傾聽，偶爾精準插一句總結的人', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '剛認識的新朋友突然邀你加入一個 6 人的咖啡廳續攤，你會？', options: [{ label: '人多熱鬧更好玩，走啊！', value: 'E' }, { label: '有點消耗能量，找個理由禮貌婉拒先回家', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '你對「在咖啡廳用筆電工作／讀書」的環境偏好是？', options: [{ label: '要有點人聲跟背景音樂的熱鬧感才比較有靈感', value: 'E' }, { label: '越安靜、越少人經過我座位後面越好', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '點餐時突然忘記想喝什麼，朋友在旁邊催你，你會？', options: [{ label: '直接問店員：「可以推薦我今天最特別的一杯嗎？」', value: 'E' }, { label: '默默低頭加速掃描菜單，不想隨便問陌生人', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '聚會中有人提議要一起拍大合照，你的態度是？', options: [{ label: '主動喬角度、喊倒數，拉大家靠在一起拍', value: 'E' }, { label: '默默站在邊緣微笑比個小動作就好', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '如果是你第一次來這間名店，你會怎麼跟朋友分享？', options: [{ label: '邊喝邊興奮地把整間店逛一圈並大肆評論', value: 'E' }, { label: '回家後才傳訊息或慢慢整理照片發限動', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '在咖啡廳遇到前同事或點頭之交，你通常會？', options: [{ label: '主動揮手走過去寒暄幾句近況', value: 'E' }, { label: '假裝沒看到，避免尷尬的社交對話', value: 'I' }] },
+        { dimLabel: 'E / I 維度', text: '對你來說，「放鬆的週末」更像是？', options: [{ label: '和喜歡的人見面聊天，能量互相交流', value: 'E' }, { label: '完全沒有人找我，可以自己支配所有時間', value: 'I' }] },
+      ],
+      SN: [
+        { dimLabel: 'S / N 維度', text: '拿到手寫咖啡菜單時，哪一種品項最容易吸引你？', options: [{ label: '寫清楚烘焙度、產區與風味的招牌手沖或經典拿鐵', value: 'S' }, { label: '名字很神秘、例如「暴雨前夕的微光」的當季限定特調', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '隔壁桌正在講一個精彩的故事，你通常會記住哪一部分？', options: [{ label: '事情發生的具體細節、時間點跟誰說了什麼', value: 'S' }, { label: '這件事背後的隱喻、反轉，或聯想到完全不同的東西', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '走進一間新開的復古咖啡廳，你會先注意到什麼？', options: [{ label: '木桌的質感、燈光明亮度、座位好不好坐', value: 'S' }, { label: '整間店像某部電影場景的氛圍與故事感', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '點了一份網路大推的招牌甜點，你第一口會怎麼評價？', options: [{ label: '「鮮奶油很細緻、不會太甜，派皮滿酥的」', value: 'S' }, { label: '「有一種在雨天傍晚重回童年的懷舊感」', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '朋友跟你說「我們來開一間咖啡廳吧」，你腦中先浮現？', options: [{ label: '店租、客群定位、回本時間與咖啡豆成本', value: 'S' }, { label: '店的名稱、主題世界觀、制服與牆上的霓虹燈牌', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '在咖啡廳等人時，沒有滑手機，你會做什麼？', options: [{ label: '觀察周圍客人的穿搭、飲料杯或櫃台作業流程', value: 'S' }, { label: '開始腦補各種「如果這間店其實是特務據點」的小劇場', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '如果朋友請你推薦一間咖啡廳，你習慣怎麼介紹？', options: [{ label: '直接講清楚地點、必點品項、價位跟插座多不多', value: 'S' }, { label: '用形容詞描繪「去那裡會變成怎樣的心情與畫面」', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '閱讀咖啡廳角落擺的雜誌或說明書時，你偏好？', options: [{ label: '步驟明確的沖煮教學或實際的店家評比清單', value: 'S' }, { label: '充滿哲思的散文、設計理念或對未來趨勢的預測', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '聊天時，你對哪一種話題比較容易投入？', options: [{ label: '最近實際發生的新鮮事、美食開箱或生活經驗', value: 'S' }, { label: '如果能穿越時空、平行宇宙或人性哲學的假設題', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '發現最常去的咖啡廳偷偷換了新裝潢，你的反應是？', options: [{ label: '馬上發現「椅子換顏色了」「吧台往左移了」', value: 'S' }, { label: '隱約覺得「氣場跟以前不一樣了」，但說不出哪裡變了', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '點餐時看到兩款同樣價錢的茶，你傾向選擇？', options: [{ label: '喝過知道一定不會踩雷的經典伯爵紅茶', value: 'S' }, { label: '完全沒聽過的神秘複方花草茶，想試試新體驗', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '如果要在咖啡廳學手沖咖啡，你比較喜歡哪種教法？', options: [{ label: '先給精確的水溫、粉水比與時間公式，照著做熟', value: 'S' }, { label: '先講咖啡風味背後的原理，讓我自己抓手感發揮創意', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '拍咖啡與甜點照時，你的習慣是？', options: [{ label: '確保對焦清楚、食物顏色真實、構圖端正好看', value: 'S' }, { label: '追求獨特的光影、意境，甚至有點微模糊的底片感', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '跟朋友聊到未來的旅遊計畫，你更在意？', options: [{ label: '具體要去哪幾個景點、住哪間飯店與交通順不順', value: 'S' }, { label: '整趟旅程想帶回來的靈感與未知的驚喜邂逅', value: 'N' }] },
+        { dimLabel: 'S / N 維度', text: '你覺得好的咖啡師最重要特質是什麼？', options: [{ label: '技術穩定、出杯品質每一次都精準如一', value: 'S' }, { label: '有自己的美學與靈魂，能端出讓人驚豔的原創配方', value: 'N' }] },
+      ],
+      TF: [
+        { dimLabel: 'T / F 維度', text: '朋友來找你抱怨工作／學業很崩潰，你會先怎麼回應？', options: [{ label: '幫他釐清問題出在哪，快速列出幾個可行的解決方案', value: 'T' }, { label: '先陪他一起吐槽、照顧情緒，讓他感覺被理解', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '店員不小心把你們這桌的甜點送錯了，你內心更傾向？', options: [{ label: '直接且清楚地請對方核對點單並更換成正確品項', value: 'T' }, { label: '想著對方可能也很忙，只要不算太討厭就默默吃掉算了', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '要投票決定全桌最後要合點哪一塊蛋糕時，你的標準是？', options: [{ label: '看哪一款CP值最高、口味最大眾不容易踩雷', value: 'T' }, { label: '看哪一款大家看起來最想吃，或順著最想吃的那個人的意', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '聚會結帳分帳時發現少了 50 元，你的第一反應是？', options: [{ label: '把帳單攤開，從頭到尾重新核對每個人的品項與金額', value: 'T' }, { label: '算了才 50 元，不要讓氣氛變尷尬，我多出就好', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '朋友興沖沖拿他新設計的咖啡廳 Logo 問你意見，但真的不好看，你會？', options: [{ label: '委婉但明確指出配色與比例的問題，並給修改建議', value: 'T' }, { label: '先大力稱讚他的用心與創意，不太好意思直接潑冷水', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '如果你是這間咖啡廳的店長，員工不小心打破了一個昂貴杯子，你會先？', options: [{ label: '確認損壞原因與盤點損失，並提醒之後的操作規範', value: 'T' }, { label: '先關心他有沒有被碎片割傷、安撫他緊張的情緒', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '跟朋友在咖啡廳爭論某部電影好不好看，你比較在意？', options: [{ label: '邏輯、劇本結構與論點是不是站得住腳', value: 'T' }, { label: '彼此的感受是否被尊重，不要為了爭輸贏傷和氣', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '你在咖啡廳評論區留下星等時，主要依據是？', options: [{ label: '咖啡品質、價格合理性、出餐效率與衛生狀況', value: 'T' }, { label: '店員的態度是否親切、整體氛圍有沒有讓我覺得被療癒', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '當朋友問你「這家店排隊兩小時值得嗎？」你的回答風格偏向？', options: [{ label: '「以這個價位和味道來說，時間成本太高了，不划算」', value: 'T' }, { label: '「如果是跟很喜歡的人邊聊天邊排，其實還滿快樂的！」', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '在咖啡廳遇到插隊的人，你的處理方式通常是？', options: [{ label: '直接冷靜地提醒他排隊動線並請他回到後面', value: 'T' }, { label: '雖然有點不開心，但覺得起衝突好麻煩就默默算了', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '你認為「真正的體貼」在聚會中比較像是？', options: [{ label: '在大家卡關時提供最有效率、最務實的幫助', value: 'T' }, { label: '敏銳察覺誰心情低落，默默遞上一張衛生紙或溫水', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '如果朋友不小心遲到了半小時才到咖啡廳，你會？', options: [{ label: '雖然照常聊天，但心裡會默默扣分並希望他講出合理原因', value: 'T' }, { label: '只要他看起來很愧疚、路上沒發生意外，很快就會原諒他', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '挑禮物送給咖啡廳的朋友時，你的挑選邏輯是？', options: [{ label: '挑實用、他剛好缺的東西（例如好用的濾杯或保溫瓶）', value: 'T' }, { label: '挑有紀念意義、能代表我們回憶或他會覺得暖心的小物', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '對於「咖啡廳應該要有嚴格的規則（例如禁帶外食、限時）」你的看法是？', options: [{ label: '非常合理，明確的規則才能維護整體公平與翻桌率', value: 'T' }, { label: '如果店員能視情況給一點人情味與彈性，會更讓人喜歡', value: 'F' }] },
+        { dimLabel: 'T / F 維度', text: '在咖啡廳讀完一本感人的故事書，你的第一反應是？', options: [{ label: '分析作者的敘事手法跟角色動機合不合理', value: 'T' }, { label: '還沉浸在角色的情緒裡，久久沒辦法抽離', value: 'F' }] },
+      ],
+      JP: [
+        { dimLabel: 'J / P 維度', text: '在出發來這間咖啡廳聚會之前，你通常是怎麼準備的？', options: [{ label: '早就查好交通路線、營業時間，甚至先看過菜單了', value: 'J' }, { label: '大概知道地址就出發，喝什麼到現場再看心情決定', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '如果等一下的聚會行程突然被延誤了半小時，你的感覺是？', options: [{ label: '有點小焦慮，腦中立刻開始重算後面的時間表', value: 'J' }, { label: '完全沒關係，剛好順便在附近逛逛或發個呆', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '約好跟朋友喝咖啡，發現現場大客滿需要等 40 分鐘，你會？', options: [{ label: '馬上打開事先存好的備案名單，切換到附近的第二選擇', value: 'J' }, { label: '順其自然！邊等邊在附近隨便晃晃說不定有新發現', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '你跟朋友一起使用咖啡廳桌子時，你的桌面通常長怎樣？', options: [{ label: '手機、杯子、筆記本各就各位，擺得井然有序', value: 'J' }, { label: '東西隨手散開，雖然有點亂但自己知道在哪就好', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '在咖啡廳用電腦處理待辦事項時，你的工作節奏是？', options: [{ label: '列好清單一項一項劃掉，沒做完會覺得渾身不對勁', value: 'J' }, { label: '看當下的靈感與狀態，可能先滑個手機再突然爆發衝刺', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '你對「跟朋友先訂位」這件事的態度是？', options: [{ label: '能訂位一定要先訂，確定有位子我才安心', value: 'J' }, { label: '懶得先決定確切時間，到時候現場看緣分就好', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '咖啡廳推出「本週限定甜點」，你通常什麼時候去吃？', options: [{ label: '看準時間提早去，以免賣完撲空', value: 'J' }, { label: '想到再說，如果有吃到算幸運、沒吃到也沒關係', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '在咖啡廳聊完天準備離開時，你的習慣是？', options: [{ label: '提前 10 分鐘開始收東西，確保能準時踏出門', value: 'J' }, { label: '聊到最後一刻才手忙腳亂把東西全塞進包包裡', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '如果你的咖啡集點卡只差 1 點就滿了，你會？', options: [{ label: '會記得這件事並計畫好下次來順便換掉', value: 'J' }, { label: '每次結帳才想起來「啊我忘記帶集點卡了」', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '計劃一場「咖啡廳跑店一日遊」，你喜歡？', options: [{ label: '照著順路的行程表一家一家精準打卡', value: 'J' }, { label: '只訂一個起點，後面想到哪裡就臨時改去哪裡', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '當朋友問你「這週五晚上要不要去喝咖啡？」你傾向？', options: [{ label: '馬上給出確定答案，早點敲定行事曆比較方便', value: 'J' }, { label: '先保留彈性：「應該可以，我們當天再確認一下！」', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '面對一本厚厚的咖啡廳菜單，你點餐的速度通常是？', options: [{ label: '快速掃描後很快做出決定，不喜歡拖拖拉拉', value: 'J' }, { label: '猶豫很久、一直問店員或朋友，想保留各種選擇', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '你對「在陌生城市隨便鑽進一家沒查過評價的小咖啡廳」的看法？', options: [{ label: '有點冒險，我還是喜歡先滑過評價確定不踩雷', value: 'J' }, { label: '超讚！這種沒有計畫的意外驚喜才最迷人', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '如果聚會中途有人提議「我們臨時改去另一個地方續攤吧！」，你會？', options: [{ label: '雖然可能會去，但心裡會有點不習慣原本的安排被打亂', value: 'J' }, { label: '立刻答應！「走啊，反正今天就是隨興一點」', value: 'P' }] },
+        { dimLabel: 'J / P 維度', text: '你覺得自己的行事風格比較接近哪一句話？', options: [{ label: '先把該決定的事情確定下來，心裡才踏實', value: 'J' }, { label: '保留一點彈性與退路，隨時跟著變化走最自在', value: 'P' }] },
+      ],
+    };
+
+    let currentQuestions = [];
+    let currentNickname = '維爾汀';
+    let currentStep = 0;
+    let answers = [];
+
+    /* =====================================================================
+     * 16 型人格六星女性角色對照表（與 current_characters.md 同步）
+     * ===================================================================== */
+    const CHARACTERS = {
+      INTJ: {
+        name: '貝麗爾',
+        en: 'Beryl Bouanich',
+        title: '布翁尼工房女主人 · 宿命論先知',
+        persona: '坐在最深處的占卜桌旁，先知般替你算好這杯咖啡何時會涼。',
+        story: '她習慣在動盪前先看穿格局與代價，外表沉靜卻擁有極強的長線推演能力，像咖啡廳裡最冷靜的操盤手。',
+      },
+      INTP: {
+        name: '北方哨歌',
+        en: 'Windsong',
+        title: '維也納學者 · 魔精線學創始人',
+        persona: '桌邊堆滿筆記本與測繪尺，連奶泡拉花都要拆解成幾何結構。',
+        story: '對理論與異常現象有著近乎純粹的好奇心，總能從看似毫不相干的線索裡拼出全新的解釋模型。',
+      },
+      ENTJ: {
+        name: '洛倫茲蝴蝶',
+        en: 'Lorentz Butterfly',
+        title: '雙面觀察者 · 混沌理論',
+        persona: '表面優雅喝茶，實則已經把全場客人的動線與局勢算進棋盤。',
+        story: '擅長在複雜變數中抓出槓桿點，用冷靜的判斷與果斷的決策推動局勢往自己設定的方向前進。',
+      },
+      ENTP: {
+        name: '冷周六',
+        en: 'Hissabeth',
+        title: '拉普拉斯研究員 · 蛇群集體意識',
+        persona: '語氣帶點實驗室般的戲謔，總愛拿菜單上的禁忌搭配測試你的底線。',
+        story: '不按牌理出牌的思辨者，喜歡拆解既有規則、提出反常識假設，在看似隨性的玩笑裡藏著銳利觀察。',
+      },
+      INFJ: {
+        name: '牙仙',
+        en: 'Tooth Fairy',
+        title: '牙科醫官',
+        persona: '溫柔地替每位焦慮的客人檢查微笑，連點單都像在安撫不安的夢境。',
+        story: '兼具敏銳共情與原則底線，擅長用平靜卻有份量的話語接住別人的脆弱，同時守著自己的內在秩序。',
+      },
+      INFP: {
+        name: '伊索爾德',
+        en: 'Isolde',
+        title: '維也納歌劇女伶 · 靈媒',
+        persona: '靠在窗邊聽雨聲與唱盤，把每一杯熱飲都當成未完待續的詠嘆調。',
+        story: '情感細膩且富有詩意，對美感、記憶與靈魂共鳴極為執著，能在日常小事裡聽見時代的回聲。',
+      },
+      ENFJ: {
+        name: '維拉',
+        en: 'Vila',
+        title: '溫和教師 · 魯薩爾卡守護者',
+        persona: '會記得每一位常客的口味與近況，像冬夜裡總留著一盞燈的引路人。',
+        story: '重視群體溫度與傳承，擅長用耐心與陪伴把分散的人聚在一起，讓人願意在她面前卸下防備。',
+      },
+      ENFP: {
+        name: '蘇芙比',
+        en: 'Sotheby',
+        title: '淑女鍊金術師',
+        persona: '帶著滿滿好奇心與實驗精神，堅持要在濃縮咖啡裡加一點奇蹟。',
+        story: '熱情、慷慨且充滿想像力，總能把平凡的聚會變成一場充滿驚喜與笑聲的冒險。',
+      },
+      ISTJ: {
+        name: '告死鳥',
+        en: 'Corvus',
+        title: '黎明號列車長 · 縫補者',
+        persona: '氣場冷峻如鎮店保鑣，卻會在深夜替破損的桌布與外套縫上筆直針腳。',
+        story: '把責任與秩序刻進骨子裡的守夜人，不靠多餘言語邀功，只用實際行動確保所有人平安到站。',
+      },
+      ISFJ: {
+        name: '瑪麗安娜',
+        en: 'Sentinel',
+        title: '重承諾 · 溫柔守護與扛下代價',
+        persona: '默默把備用毛毯、溫水與點心準備好，總在別人開口前先一步照料。',
+        story: '對承諾極度忠誠，習慣把重量往自己身上扛，用低調而堅定的守護維繫身邊人的安穩。',
+      },
+      ESTJ: {
+        name: '露西',
+        en: 'Lucy',
+        title: '科技進步 · 實用主義與冷靜掌舵',
+        persona: '出餐節奏、帳目與動線零失誤，是整間咖啡廳最可靠的總指揮。',
+        story: '講求效率、標準與可執行性，面對混亂時能迅速建立制度與分工，讓團隊穩健推進。',
+      },
+      ESFJ: {
+        name: '瑪爾紗',
+        en: 'Marsha Rosenhart',
+        title: '白衣騎士 · 戰地醫護與守護者',
+        persona: '第一時間察覺誰累了、誰冷了，用最周到的招呼讓全桌瞬間安心。',
+        story: '高度關注人際和諧與實際照護，擅長在壓力現場穩住軍心，是讓人本能想信賴的守護者。',
+      },
+      ISTP: {
+        name: '阿爾古斯',
+        en: 'Argus',
+        title: '賞金獵人 · 直覺追蹤者',
+        persona: '坐在陰影處擦拭裝備與杯緣，話不多卻總能精準鎖定問題核心。',
+        story: '務實、警覺且行動俐落，不愛空泛說教，更相信現場直覺與臨場應變的實力。',
+      },
+      ISFP: {
+        name: '藍手帕',
+        en: 'Blue Handkerchief',
+        title: '劇場女伶 · 內斂觀察者',
+        persona: '手邊折著方正絲帕，安靜地坐在幕後與角落，用眼神收藏整場戲。',
+        story: '擁有強烈的審美直覺與情緒邊界，不急著向世界解釋自己，卻在關鍵時刻展現驚人的決絕。',
+      },
+      ESTP: {
+        name: '星銻',
+        en: 'Regulus',
+        title: '海盜電台 DJ · 搖滾派',
+        persona: '把咖啡廳變成地下廣播站，隨時準備用一杯冰飲與笑聲掀翻天花板。',
+        story: '活在當下、敢於冒險且反應極快，擅長打破沉悶框架，用自由不羈的能量帶動全場。',
+      },
+      ESFP: {
+        name: '諾蒂卡',
+        en: 'Nautika',
+        title: '極地探險家 · 溫柔守護者',
+        persona: '帶著風雪與星光走進店裡，用爽朗笑容與真實溫度融化所有距離。',
+        story: '兼具開放行動力與柔軟共情，既能陪你衝向未知風景，也能在疲憊時給出最直接的擁抱。',
+      },
+    };
+
+    function renderPortraitHtml(mbti) {
+      const charData = CHARACTERS[mbti] || { name: mbti };
+      const safeName = escapeHtml(charData.name);
+      const safeMbti = escapeHtml(mbti);
+      return `
+        <img
+          src="assets/${safeMbti}.png"
+          alt="${safeName} 立繪"
+          class="h-[88vh] max-h-full w-auto object-contain object-bottom select-none drop-shadow-[0_12px_32px_rgba(0,0,0,0.85)]"
+          onerror="this.outerHTML='<div class=&quot;mb-32 px-8 py-6 rounded-2xl border border-[#F28500]/40 bg-[#252525]/80 text-center&quot;><div class=&quot;font-display text-5xl sm:text-7xl font-bold tracking-[0.25em] text-[#F28500]/40&quot;>${safeMbti}</div><div class=&quot;font-serif text-lg text-[#E9DCCD]/60 mt-2&quot;>${safeName} · 待放入 assets/${safeMbti}.png</div></div>';"
+        />
+      `;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRandomQuestions() {
+      // 從 60 題題庫中平衡抽樣 10 題：E/I 3 題、S/N 2 題、T/F 3 題、J/P 2 題
+      const picked = [
+        ...shuffleArray(QUESTION_POOL.EI).slice(0, 3),
+        ...shuffleArray(QUESTION_POOL.SN).slice(0, 2),
+        ...shuffleArray(QUESTION_POOL.TF).slice(0, 3),
+        ...shuffleArray(QUESTION_POOL.JP).slice(0, 2),
+      ];
+      return shuffleArray(picked);
+    }
+
+    /* =====================================================================
+     * 4. 頁面切換
+     * ===================================================================== */
+    function navigateTo(view) {
+      ['home', 'quiz', 'result'].forEach((id) => {
+        document.getElementById(`view-${id}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+     * 5. 測驗邏輯
+     * ===================================================================== */
+    function startQuiz() {
+      const input = document.getElementById('player-nickname').value.trim();
+      currentNickname = input || '維爾汀';
+      currentQuestions = pickRandomQuestions();
+      currentStep = 0;
+      answers = new Array(currentQuestions.length).fill(null);
+      navigateTo('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentStep];
+      const total = currentQuestions.length;
+
+      document.getElementById('quiz-progress-text').textContent = `第 ${currentStep + 1} / ${total} 題`;
+      document.getElementById('quiz-dimension-tag').textContent = q.dimLabel;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentStep + 1) / total) * 100}%`;
+      document.getElementById('btn-prev').disabled = currentStep === 0;
+
+      const container = document.getElementById('question-container');
+      container.classList.remove('animate-fade-up');
+      void container.offsetWidth; // 觸發重繪以重播動畫
+      container.classList.add('animate-fade-up');
+
+      document.getElementById('question-text').textContent = q.text;
+
+      const optionsEl = document.getElementById('options-container');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = answers[currentStep] === opt.value;
+        const btn = document.createElement('button');
+        btn.className = `option-card w-full text-left px-5 py-4 rounded-xl flex items-start gap-3.5 cursor-pointer ${
+          isSelected ? 'selected' : ''
+        }`;
+        btn.onclick = () => selectOption(opt.value);
+        btn.innerHTML = `
+          <span class="flex-shrink-0 w-7 h-7 rounded-full border border-current flex items-center justify-center font-display text-sm font-bold mt-0.5">
+            ${idx === 0 ? 'A' : 'B'}
+          </span>
+          <span class="font-serif text-base sm:text-lg leading-snug">${opt.label}</span>
+        `;
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(val) {
+      answers[currentStep] = val;
+      if (currentStep < currentQuestions.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      }
+    }
+
+    function calculateMBTI() {
+      const counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+      answers.forEach((ans) => {
+        if (ans) counts[ans]++;
+      });
+      // 若平手 (如 S/N 1:1 或 J/P 1:1)，預設取後者或以常見情境平衡
+      const e_i = counts.E >= counts.I ? 'E' : 'I';
+      const s_n = counts.S > counts.N ? 'S' : 'N';
+      const t_f = counts.T >= counts.F ? 'T' : 'F';
+      const j_p = counts.J > counts.P ? 'J' : 'P';
+      return `${e_i}${s_n}${t_f}${j_p}`;
+    }
+
+    function finishQuiz() {
+      const mbti = calculateMBTI();
+      const charData = CHARACTERS[mbti];
+
+      // 填入結果頁
+      document.getElementById('res-nickname').textContent = currentNickname;
+      document.getElementById('res-portrait-slot').innerHTML = renderPortraitHtml(mbti);
+      document.getElementById('res-mbti').textContent = mbti;
+      document.getElementById('res-char-name').textContent = charData.name;
+      document.getElementById('res-char-en').textContent = charData.en;
+      document.getElementById('res-char-title').textContent = `— ${charData.title} —`;
+      document.getElementById('res-persona').textContent = charData.persona;
+      document.getElementById('res-story').textContent = charData.story;
+
+      // 清空首頁暱稱輸入框方便下一位測
+      document.getElementById('player-nickname').value = '';
+
+      navigateTo('result');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[m]));
+    }
+  </script>
+</body>
+</html>
